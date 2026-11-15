@@ -35,3 +35,5 @@
 
 - The working directory persists between commands; don't re-`cd` into a directory you're already in.
 - Never keep work that should survive a reboot only in /tmp; save it (or copy it) to a sensible place on disk, e.g. the project directory.
+- Avoid footguns: no commands that block or wait for input (pagers, editors, interactive prompts, foreground servers), and no broad destructive patterns like `pkill -f` on strings that also match your own shell.
+- If a command will likely take longer than ~5 minutes, run it in the background rather than hanging up the session.
