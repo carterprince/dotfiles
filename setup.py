@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import os
 import urllib.request
 from util import HOME, sh, cap, ok, cfg
 
@@ -65,6 +66,14 @@ sh(f"flatpak install -y {flatpaks}")
 tools = [p["uv"] for p in packages if "uv" in p]
 for tool in tools:
     sh(f"uv tool install {tool}")
+
+# Rust toolchain via rustup (~/.cargo, ~/.rustup); profile already puts ~/.cargo/bin on PATH
+if distro == "fedora":
+    sh("rustup-init -y --no-modify-path")
+else:
+    sh("rustup default stable")
+os.environ["PATH"] = f"{HOME}/.cargo/bin:{os.environ['PATH']}"
+sh("rustup target add x86_64-unknown-linux-musl")
 
 # apps built from source (dependencies are in config.json)
 for app in ["oxidance", "hematite", "newseum-rs", "recall"]:

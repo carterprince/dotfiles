@@ -41,7 +41,7 @@
     { "arch": "htop",                   "fedora": "htop" },
     { "arch": "jdk-openjdk",            "fedora": "java-latest-openjdk" },
     { "arch": "pkgfile" },
-    { "arch": "rust",                   "fedora": ["rust", "cargo"] },
+    { "arch": "rustup",                 "fedora": "rustup" },
     { "arch": "pkgconf",                "fedora": "pkgconf-pkg-config" },
     { "arch": "gtk4",                   "fedora": "gtk4-devel" },
     { "arch": "libadwaita",             "fedora": "libadwaita-devel" },
