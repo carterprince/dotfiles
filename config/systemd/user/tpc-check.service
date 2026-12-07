@@ -1,0 +1,10 @@
+[Unit]
+Description=Check that CUDA stays off the faulty GPU unit
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/tpc-check --notify
+
+[Install]
+WantedBy=graphical-session.target

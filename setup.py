@@ -103,6 +103,10 @@ for link in config["links"]:
         sh(f"ln -sf {src} {dst}")
 sh("sudo chmod 644 /etc/firefox/policies/policies.json")
 
+# Keep CUDA off the faulty unit in my 3090 (does nothing on other GPUs, and removes itself if that card is gone)
+if is_desktop:
+    sh(f"{DOTFILES}/gpu-tpc-mask/install.sh")
+
 # Apply the kernel keyboard mapping before voxtype opens the input devices.
 sh("sudo systemd-hwdb update")
 sh("sudo udevadm trigger --subsystem-match=input --sysname-match='event*'")
