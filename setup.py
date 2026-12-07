@@ -92,7 +92,10 @@ for link in config["links"]:
         continue
     src = DOTFILES + "/" + link["src"]
     dst = link["dst"].replace("~", HOME)
-    if link.get("sudo"):
+    if link.get("copy"):
+        # Read at early boot, before /home is mounted, so a symlink there would dangle.
+        sh(f'sudo install -D -m 644 "{src}" "{dst}"')
+    elif link.get("sudo"):
         sh(f'sudo mkdir -p $(dirname "{dst}")')
         sh(f"sudo ln -sf {src} {dst}")
     else:
