@@ -14,7 +14,8 @@
 - Compaction: Keep summaries brief, under ~1,500 words. Don't repeat everything verbatim
 - Use 12-hour time (7:05 PM)
 - When publishing: Apache-2.0 for software and models, CC0 for data
-- Avoid docker
+- Avoid Docker
+- Avoid Gradio
 - Never estimate how long it will take us to build/engineer something. Providing estimates for how long scripts/programs/commands will take to run is fine
 - Don't write a README unless something is going on GitHub, or the user explicitly asks for one
 ## Python

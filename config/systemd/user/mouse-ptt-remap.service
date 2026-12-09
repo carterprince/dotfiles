@@ -1,5 +1,5 @@
 [Unit]
-Description=Relay the mouse extra button to F14 for voxtype push-to-talk
+Description=Relay the mouse extra button to F14 for push-to-talk dictation
 PartOf=graphical-session.target
 After=graphical-session.target
 StartLimitIntervalSec=0

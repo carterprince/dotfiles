@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-import json
 import os
-import urllib.request
 from util import HOME, sh, cap, ok, cfg
 
 sh("sudo -v")
@@ -52,12 +50,6 @@ elif distro == "fedora":
         sh("sudo dnf install -y akmod-nvidia xorg-x11-drv-nvidia-cuda")
 
     sh(f"sudo dnf install -y {distro_packages}")
-    # voxtype (push-to-talk dictation) - not in Fedora repos, install the latest release
-    # Look the RPM up in the release's assets; upstream has renamed it before.
-    release = json.load(urllib.request.urlopen("https://api.github.com/repos/peteonrails/voxtype/releases/latest"))
-    rpm = next(a["browser_download_url"] for a in release["assets"] if a["name"].endswith(".x86_64.rpm"))
-    sh(f"curl -fsSL -o /tmp/voxtype.rpm {rpm}")
-    sh("sudo dnf install -y /tmp/voxtype.rpm")
 
 sh("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo")
 sh(f"flatpak install -y {flatpaks}")
@@ -107,29 +99,33 @@ sh("sudo chmod 644 /etc/firefox/policies/policies.json")
 if is_desktop:
     sh(f"{DOTFILES}/gpu-tpc-mask/install.sh")
 
-# Apply the kernel keyboard mapping before voxtype opens the input devices.
+# Apply the kernel keyboard mapping (Right Shift -> F14) before the dictation daemon opens the input devices.
 sh("sudo systemd-hwdb update")
 sh("sudo udevadm trigger --subsystem-match=input --sysname-match='event*'")
 sh("sudo udevadm settle")
 
-# voxtype services (daemon, plus the mouse push-to-talk relay where that mouse exists)
-if ok("command -v voxtype"):
-    # voxtype reads the hotkey straight from /dev/input (takes effect at next login)
-    sh("sudo usermod -aG input $USER")
-    # GNOME has no virtual keyboard protocol for wtype, so voxtype types through ydotool
-    sh("sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput")
-    sh("systemctl --user daemon-reload")
-    sh("systemctl --user enable --now ydotoold")
-    # small on the laptop CPU; the desktop runs medium.en on its GPU (gpu.conf)
-    voxtype_model = "medium.en" if is_desktop else "small"
-    sh(f"voxtype setup --download --model {voxtype_model} --quiet --no-post-install")
-    sh("voxtype setup systemd")
-    sh("systemctl --user daemon-reload")
-    sh("systemctl --user enable --now voxtype")
-    if ok("test -e /dev/input/by-id/usb-Logitech_USB_Receiver-if01-event-mouse"):
-        sh("systemctl --user enable --now mouse-ptt-remap")
-        sh("systemctl --user restart mouse-ptt-remap")
-    sh("systemctl --user restart voxtype")
+# Push-to-talk dictation: the cohere-rs daemon (github.com/carterprince/cohere-rs) with the fine-tuned Cohere
+# Transcribe 2.0 Nano. Its CUDA engine where the CUDA toolkit is installed, transcribe.cpp's Vulkan backend elsewhere.
+features = "" if ok("test -x /usr/local/cuda/bin/nvcc") else "--no-default-features --features vulkan"
+sh(f"nice cargo install --locked --git https://github.com/carterprince/cohere-rs --root $HOME/.local {features}")
+models = HOME + "/.local/share/cohere-rs/models"
+model = "cohere-nano-carter-Q8_0.gguf"
+sh(f'mkdir -p "{models}"')
+sh(f'test -e "{models}/{model}" || curl -fsSL -o "{models}/{model}" '
+   f'https://huggingface.co/carterprince/cohere-nano-carter/resolve/main/{model}')
+# The daemon reads the hotkey straight from /dev/input (takes effect at next login)
+sh("sudo usermod -aG input $USER")
+# GNOME has no virtual keyboard protocol for wtype, so the paste keystroke goes through ydotool
+sh("sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput")
+sh("systemctl --user daemon-reload")
+sh("systemctl --user enable --now ydotoold")
+# Retire earlier dictation apps
+sh("systemctl --user disable --now voxtype handy 2>/dev/null || true")
+sh("systemctl --user enable cohere-dictate")
+sh("systemctl --user restart cohere-dictate")
+if ok("test -e /dev/input/by-id/usb-Logitech_USB_Receiver-if01-event-mouse"):
+    sh("systemctl --user enable --now mouse-ptt-remap")
+    sh("systemctl --user restart mouse-ptt-remap")
 
 # gsettings
 for schema, settings in config["gsettings"].items():

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Mouse push-to-talk relay for voxtype.
+"""Mouse push-to-talk relay for the dictation daemon.
 
-voxtype's evdev hotkey only listens on keyboard-class devices and matches a
-single configured key (F14), so this daemon grabs the Logitech mouse node and
+The dictation hotkey is a single key (F14) read from keyboard devices, so this daemon grabs the Logitech mouse node and
 re-emits every event through a virtual uinput keyboard named
 "voxtype-ptt-relay" with BTN_EXTRA (276) swapped for KEY_F14 (184), and
 BTN_SIDE (275) swapped for KEY_ENTER (28).

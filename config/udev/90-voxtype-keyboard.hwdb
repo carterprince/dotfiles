@@ -1,4 +1,4 @@
-# Right Shift becomes F14 for voxtype; Caps Lock becomes an additional Escape.
+# Right Shift becomes F14 for push-to-talk dictation; Caps Lock becomes an additional Escape.
 # USB and Bluetooth HID keyboards use usage page 0x07.
 evdev:input:b0003*
 evdev:input:b0005*
