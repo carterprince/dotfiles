@@ -92,7 +92,7 @@ for link in config["links"]:
         sh(f"sudo ln -sf {src} {dst}")
     else:
         sh(f'mkdir -p $(dirname "{dst}")')
-        sh(f"ln -sf {src} {dst}")
+        sh(f"ln -sfn {src} {dst}")
 sh("sudo chmod 644 /etc/firefox/policies/policies.json")
 
 # Keep CUDA off the faulty unit in my 3090 (does nothing on other GPUs, and removes itself if that card is gone)
@@ -105,8 +105,8 @@ sh("sudo udevadm trigger --subsystem-match=input --sysname-match='event*'")
 sh("sudo udevadm settle")
 
 # Push-to-talk dictation: the cohere-rs daemon (github.com/carterprince/cohere-rs) with the fine-tuned Cohere
-# Transcribe 2.0 Nano. Its CUDA engine where the CUDA toolkit is installed, transcribe.cpp's Vulkan backend elsewhere.
-features = "" if ok("test -x /usr/local/cuda/bin/nvcc") else "--no-default-features --features vulkan"
+# Transcribe 2.0 Nano. Its CUDA engine where the CUDA toolkit is installed, its Vulkan engine elsewhere.
+features = "" if ok("test -x /usr/local/cuda/bin/nvcc") else "--no-default-features --features vk"
 sh(f"nice cargo install --locked --git https://github.com/carterprince/cohere-rs --root $HOME/.local {features}")
 models = HOME + "/.local/share/cohere-rs/models"
 model = "cohere-nano-carter-Q8_0.gguf"
@@ -137,9 +137,12 @@ for schema, settings in config["gsettings"].items():
 for mimetype, app in config["associations"].items():
     sh(f"xdg-mime default {app} {mimetype}")
 
-# this seems to be broken right now
-# for ext in config["extensions"]:
-#     sh(f"""gdbus call --session --dest org.gnome.Shell.Extensions --object-path /org/gnome/Shell/Extensions --method org.gnome.Shell.Extensions.InstallRemoteExtension "{ext}" """)
+# GNOME Shell extensions from extensions.gnome.org: the Shell shows an Install dialog for each one (accept it).
+# Long timeout so a dialog left open doesn't fail the call; failures/cancels don't stop the rest of setup.
+for ext in config["extensions"]:
+    if not ok(f'gnome-extensions info "{ext}"'):
+        sh(f'busctl --user --timeout=300 call org.gnome.Shell.Extensions /org/gnome/Shell/Extensions '
+           f'org.gnome.Shell.Extensions InstallRemoteExtension s "{ext}"', check=False)
 
 # custom keybindings
 keybindings = config["keybindings"]
