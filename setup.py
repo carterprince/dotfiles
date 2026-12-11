@@ -120,12 +120,9 @@ sh("sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput")
 sh("systemctl --user daemon-reload")
 sh("systemctl --user enable --now ydotoold")
 # Retire earlier dictation apps
-sh("systemctl --user disable --now voxtype handy 2>/dev/null || true")
+sh("systemctl --user disable --now voxtype handy mouse-ptt-remap 2>/dev/null || true")
 sh("systemctl --user enable cohere-dictate")
 sh("systemctl --user restart cohere-dictate")
-if ok("test -e /dev/input/by-id/usb-Logitech_USB_Receiver-if01-event-mouse"):
-    sh("systemctl --user enable --now mouse-ptt-remap")
-    sh("systemctl --user restart mouse-ptt-remap")
 
 # gsettings
 for schema, settings in config["gsettings"].items():
@@ -157,8 +154,9 @@ kb_paths = "[" + ", ".join(
 ) + "]"
 sh(f'gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings "{kb_paths}"')
 
-# Caps Lock is now mapped to Escape in the kernel; clear the old GNOME mapping.
-sh("gsettings set org.gnome.desktop.input-sources xkb-options \"[]\"")
+# Caps Lock is mapped to Escape in the kernel, so no GNOME Caps Lock option. ptt:norepeat (config/xkb, linked to
+# ~/.config/xkb above) stops the push-to-talk key F14 from autorepeating, which made the pointer flicker in terminals.
+sh("gsettings set org.gnome.desktop.input-sources xkb-options \"['ptt:norepeat']\"")
 
 # visuals
 sh("git clone https://github.com/Karmenzind/monaco-nerd-fonts /tmp/monaco-nerd-fonts || true")

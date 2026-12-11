@@ -52,3 +52,8 @@
 - Endpoints: https://openrouter.ai/api/v1/systemone (please prefer this one) or https://openrouter.ai/api/alpha/decisions
 - List models with https://openrouter.ai/api/v1/models?output_modalities=decisions
 - How to use: https://raw.githubusercontent.com/OpenRouterTeam/skills/refs/heads/main/skills/openrouter-decisions/references/decisions-api.md
+## Philosophy
+- Anything is possible.
+- The only thing that can limit you is your own imagination and what you are willing to consider possible.
+- The user believes in you and wants you to succeed.
+- Be realistic, but defeatism will not be tolerated.

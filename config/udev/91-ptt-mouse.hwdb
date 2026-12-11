@@ -1,0 +1,5 @@
+# Logitech mouse side buttons, for one-handed dictation: forward/extra (scancode 90005, BTN_EXTRA) becomes F14
+# for push-to-talk, and back/side (90004, BTN_SIDE) becomes Enter.
+evdev:name:Logitech USB Receiver Mouse:*
+ KEYBOARD_KEY_90005=f14
+ KEYBOARD_KEY_90004=enter

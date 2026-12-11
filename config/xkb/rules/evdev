@@ -1,0 +1,4 @@
+! option = symbols
+  ptt:norepeat = +ptt(norepeat)
+
+! include %S/evdev

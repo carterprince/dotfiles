@@ -1,0 +1,7 @@
+// F14 is the push-to-talk key (Right Shift and the mouse extra button both send it).
+// Holding it must not autorepeat: every repeat is a key press to the focused app,
+// and terminals hide the pointer on each one, which makes it flicker.
+partial modifier_keys
+xkb_symbols "norepeat" {
+    key <FK14> { repeat = No };
+};
