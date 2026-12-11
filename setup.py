@@ -52,7 +52,7 @@ elif distro == "fedora":
     sh(f"sudo dnf install -y {distro_packages}")
 
 sh("flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo")
-sh(f"flatpak install -y {flatpaks}")
+sh(f"flatpak install -y --system flathub {flatpaks}")
 
 # python/uv tools
 tools = [p["uv"] for p in packages if "uv" in p]
