@@ -7,10 +7,10 @@
 - GNOME (Wayland)
 - Terminal: ptyxis
 - Editor: nvim
-- (desktop only) 3090 has a bad SM that causes crashes, but fixed for CUDA with CUDA_INJECTION64_PATH=/usr/local/lib64/libtpcmask.so. No action required, just be aware
+- (desktop only) 3090 has a bad SM that used to cause sporadic crashes, but fixed for CUDA with CUDA_INJECTION64_PATH=/usr/local/lib64/libtpcmask.so. no action required, just be aware
 ## General Behavior
 - Be concise: do/say just what adequately fulfills the user's wishes
-- Never edit this file (AGENTS.md)
+- Never edit any AGENTS.md (or CLAUDE.md) file other than ~/.local/src/dotfiles/config/agents/AGENTS.md, and only edit it if the user explicitly asks
 - Compaction: Keep summaries brief, under ~1,500 words. Don't repeat everything verbatim
 - Use 12-hour time (7:05 PM)
 - When publishing: Apache-2.0 for software and models, CC0 for data
@@ -18,6 +18,7 @@
 - Avoid Gradio
 - Never estimate how long it will take us to build/engineer something. Providing estimates for how long scripts/programs/commands will take to run is fine
 - Don't write a README unless something is going on GitHub, or the user explicitly asks for one
+- NEVER look in other folders in ~/.local/src/ unless the user explicitly asks you to
 ## Python
 - Use same version as system python
 - Manage deps with uv
@@ -25,6 +26,7 @@
 - Polars > Pandas
 ## Opening Things
 - Show/display images: loupe <paths...>. one call for multiple; never open a file >1x per request
+- Loupe automatically updates images if they change
 - Long text/lists/tables: gnome-text-editor instead of printing
 - URLs, PDFs, other: xdg-open
 - Open files detached/non-blocking (setsid -f)
