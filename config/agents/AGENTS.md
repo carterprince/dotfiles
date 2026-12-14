@@ -46,6 +46,7 @@
 - Figures: if color requested -> RdYlGn scale. red = worse/less/lower, green = better/more/higher
 ## Shell
 - Avoid footguns, e.g. pkill -f matching your own shell
+- Never block the session waiting on something slow (service restarts, startups, polling loops). Launch it detached and return immediately; every wait loop needs a short timeout
 - Run any commands likely taking >~5 min in background
 ## Vars: use if task requires, never print
 - OPENROUTER_API_KEY: manually choose provider(s) balancing latency, throughput, and price. high reasoning effort when supported
