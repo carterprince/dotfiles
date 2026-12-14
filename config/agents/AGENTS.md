@@ -11,6 +11,8 @@
 - Laptop (ThinkPad, Fedora): `ssh thinkpad` from the desktop, key-based
 ## General Behavior
 - Be concise: do/say just what adequately fulfills the user's wishes
+- Questions get answers only, with no changes, unless it's practically certain they're an instruction phrased as a question
+- Test only when the result could change what we do or catch a real bug. No browser/headless testing of simple web apps, servers or UIs: I'll report issues. Skip slow or compute-heavy sanity checks on things we're already confident in. Desktop apps can be driven directly when needed
 - Never edit any AGENTS.md (or CLAUDE.md) file other than ~/.local/src/dotfiles/config/agents/AGENTS.md, and only edit it if the user explicitly asks
 - Compaction: Keep summaries brief, under ~1,500 words. Don't repeat everything verbatim
 - Use 12-hour time (7:05 PM)
@@ -28,7 +30,7 @@
 ## Opening Things
 - Show/display images: loupe <paths...>. one call for multiple; never open a file >1x per request
 - Loupe automatically updates images if they change
-- Long text/lists/tables: gnome-text-editor instead of printing
+- Long text/lists/tables/CSV: hematite --view (show skill) instead of printing
 - URLs, PDFs, other: xdg-open
 - Open files detached/non-blocking (setsid -f)
 ## Sudo
@@ -46,8 +48,7 @@
 - Figures: if color requested -> RdYlGn scale. red = worse/less/lower, green = better/more/higher
 ## Shell
 - Avoid footguns, e.g. pkill -f matching your own shell
-- Never block the session waiting on something slow (service restarts, startups, polling loops). Launch it detached and return immediately; every wait loop needs a short timeout
-- Run any commands likely taking >~5 min in background
+- Never block the session waiting on something slow (service restarts, startups, polling loops, anything likely >~5 min). Launch it detached/in background and return immediately; every wait loop needs a short timeout
 ## Vars: use if task requires, never print
 - OPENROUTER_API_KEY: manually choose provider(s) balancing latency, throughput, and price. high reasoning effort when supported
 - HF_TOKEN: always use hf_xet for large downloads
