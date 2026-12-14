@@ -145,6 +145,13 @@ def hwdb():
     sh("sudo udevadm settle")
 
 
+@step("resolved", deps=["links"], sudo=True)
+def resolved():
+    # LAN names: answer for this machine's hostname (LLMNR + mDNS), so other machines reach it as plain "thinkpad"
+    # or "thinkpad.local" instead of an IP (config/systemd/resolved/mdns.conf).
+    sh("sudo systemctl restart systemd-resolved")
+
+
 @step("dictation", deps=["rust", "links", "hwdb"], sudo=True)
 def dictation():
     # Push-to-talk dictation: the cohere-rs daemon (github.com/carterprince/cohere-rs) with the fine-tuned Cohere

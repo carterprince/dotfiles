@@ -8,6 +8,7 @@
 - Terminal: ptyxis
 - Editor: nvim
 - (desktop only) 3090 has a bad SM that used to cause sporadic crashes, but fixed for CUDA with CUDA_INJECTION64_PATH=/usr/local/lib64/libtpcmask.so. no action required, just be aware
+- Laptop (ThinkPad, Fedora): `ssh thinkpad` from the desktop, key-based
 ## General Behavior
 - Be concise: do/say just what adequately fulfills the user's wishes
 - Never edit any AGENTS.md (or CLAUDE.md) file other than ~/.local/src/dotfiles/config/agents/AGENTS.md, and only edit it if the user explicitly asks

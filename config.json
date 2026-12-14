@@ -95,6 +95,7 @@
     { "src": "config/udev/70-uinput.rules",          "dst": "/etc/udev/rules.d/70-uinput.rules", "sudo": true, "copy": true },
     { "src": "config/udev/90-voxtype-keyboard.hwdb", "dst": "/etc/udev/hwdb.d/90-voxtype-keyboard.hwdb", "sudo": true, "copy": true },
     { "src": "config/udev/91-ptt-mouse.hwdb",       "dst": "/etc/udev/hwdb.d/91-ptt-mouse.hwdb",       "sudo": true, "copy": true },
+    { "src": "config/systemd/resolved/mdns.conf",   "dst": "/etc/systemd/resolved.conf.d/mdns.conf",   "sudo": true, "copy": true },
     { "src": "config/shell/command-not-found.bash",  "dst": "~/.local/share/bash/command-not-found.bash", "sudo": true },
     { "src": "config/firefox/policies.json",         "dst": "/etc/firefox/policies/policies.json", "sudo": true }
   ],
