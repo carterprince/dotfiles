@@ -18,6 +18,9 @@ distro = cap('grep "^ID=" /etc/os-release | cut -d= -f2').strip('"')
 config = cfg(DOTFILES + "/config.json")
 packages = config["packages"]
 is_desktop = ok("lspci | grep -i nvidia")
+# What my machines call each other (config.json "hosts"): the one with the NVIDIA card is the desktop.
+hostname = config["hosts"]["desktop" if is_desktop else "laptop"]
+peers = [h for h in config["hosts"].values() if h != hostname]
 
 STEPS = []  # (name, function, dependencies, needs sudo)
 
@@ -35,6 +38,12 @@ def prep():
     # clean unwanted configs
     sh('mv -n "$HOME/.bash_profile" "$HOME/.bash_profile.bak" || true')
     sh('mv -n "$HOME/.bashrc" "$HOME/.bashrc.bak" || true')
+
+
+@step("hostname", sudo=True)
+def set_hostname():
+    if cap("hostname -s") != hostname:
+        sh(f"sudo hostnamectl hostname {hostname}")
 
 
 @step("packages", sudo=True)
@@ -152,6 +161,37 @@ def resolved():
     sh("sudo systemctl restart systemd-resolved")
 
 
+@step("ssh", deps=["hostname", "links"], sudo=True)
+def ssh():
+    # Key logins between my machines. Each makes its own key and the keys stay on the machines: a new one is let in
+    # by typing the other machine's password once (ssh-copy-id), then trusts that machine back over the same login.
+    # A machine that is off is skipped: run ./setup.py ssh again once it is up.
+    sh("sudo systemctl enable --now sshd")
+    sh("install -d -m 700 ~/.ssh && touch ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys")
+    sh('test -f ~/.ssh/id_ed25519 || ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/id_ed25519 -C "$USER@$(hostname -s)"')
+    failed = []
+    for peer in peers:
+        probe = f"ssh -o ConnectTimeout=5 -o BatchMode=yes {peer}"
+        if not ok(f"{probe} true"):
+            if not ok(f"{probe} -o PreferredAuthentications=none true 2>&1 | grep -q 'Permission denied'"):
+                print(f"{peer} is not reachable (off, or not set up yet): skipped")
+                continue
+            # A reinstalled machine: forget its old host key here, and ours there.
+            sh(f"ssh-keygen -R {peer} >/dev/null 2>&1 || true")
+            print(f"Letting this machine log in to {peer}: type {peer}'s password")
+            if not ok(f"ssh-copy-id -o StrictHostKeyChecking=accept-new {peer} >/dev/null 2>&1 </dev/tty"):
+                failed.append(peer)
+                continue
+            sh(f"{probe} 'ssh-keygen -R {hostname} >/dev/null 2>&1; true'")
+        # ...and let it log in here.
+        key = cap(f"{probe} 'cat ~/.ssh/id_ed25519.pub 2>/dev/null'")
+        if key and key not in open(HOME + "/.ssh/authorized_keys").read():
+            with open(HOME + "/.ssh/authorized_keys", "a") as f:
+                f.write(key + "\n")
+    if failed:
+        raise RuntimeError(f"could not log in to {', '.join(failed)}")
+
+
 @step("dictation", deps=["rust", "links", "hwdb"], sudo=True)
 def dictation():
     # Push-to-talk dictation: the cohere-rs daemon (github.com/carterprince/cohere-rs) with the fine-tuned Cohere
@@ -183,6 +223,14 @@ def dictation():
     sh("systemctl --user disable --now voxtype handy mouse-ptt-remap 2>/dev/null || true")
     sh("systemctl --user enable cohere-dictate")
     sh("systemctl --user restart cohere-dictate")
+
+
+@step("claude-sync", deps=["links", "ssh"])
+def claude_sync():
+    # Claude Code chats kept the same on all my machines (bin/claude-sync)
+    sh("systemctl --user daemon-reload")
+    sh("systemctl --user enable claude-sync")
+    sh("systemctl --user restart claude-sync")
 
 
 @step("gsettings")

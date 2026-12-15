@@ -1,0 +1,7 @@
+Host *
+    Ciphers chacha20-poly1305@openssh.com
+    IPQoS throughput
+
+# My machines (config.json "hosts"), reached by name on the LAN. First contact trusts their host key without asking.
+Host desktop thinkpad
+    StrictHostKeyChecking accept-new

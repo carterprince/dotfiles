@@ -1,0 +1,61 @@
+#!/bin/bash
+# Keep Claude Code chats (~/.claude/projects) the same on all my machines (config.json "hosts"), over SSH.
+# rsync sends only what changed (a chat that grew sends about its new lines), and a file newer on the other
+# side is never overwritten by an older one.
+#
+#   claude-sync          sync once with every machine that is up
+#   claude-sync --watch  what the claude-sync service runs: syncs at start; sends a change here within ~1 s;
+#                        catches up in full every 60 s, at once after waking from sleep, and every 5 s while
+#                        a machine is unreachable (so a laptop that just booted has everything within seconds)
+set -u
+DOTFILES=$HOME/.local/src/dotfiles
+DIR=$HOME/.claude/projects
+SELF=$(hostname -s)
+mapfile -t PEERS < <(jq -r '.hosts[]' "$DOTFILES/config.json" | grep -vx "$SELF")
+SSH="ssh -o BatchMode=yes -o ConnectTimeout=4 -o ServerAliveInterval=5 -o ServerAliveCountMax=2"
+SSH+=" -o ControlMaster=auto -o ControlPath=${XDG_RUNTIME_DIR:-/tmp}/claude-sync-%r@%h -o ControlPersist=5m"
+declare -A UP  # peer -> 1 while reachable
+
+pull() { rsync -a --update -e "$SSH" "$1:.claude/projects/" "$DIR/" 2>/dev/null; }
+push() { rsync -a --update --mkpath -e "$SSH" "$DIR/" "$1:.claude/projects/" 2>/dev/null; }
+
+# Both ways with every peer; false if one was unreachable.
+sync_all() {
+    local all=0 p
+    for p in "${PEERS[@]}"; do
+        if pull "$p" && push "$p"; then UP[$p]=1; else UP[$p]=0; all=1; fi
+    done
+    return $all
+}
+
+# Changes made here, to the peers that are up.
+push_all() {
+    local p
+    for p in "${PEERS[@]}"; do
+        [ "${UP[$p]:-0}" = 1 ] && { push "$p" || UP[$p]=0; }
+    done
+}
+
+mkdir -p "$DIR"
+if [ "${1:-}" != --watch ]; then
+    sync_all
+    exit
+fi
+
+coproc WATCH { exec inotifywait -mqr -e close_write,moved_to,create,modify --format x "$DIR"; }
+last=0 complete=1
+while true; do
+    now=$(date +%s)
+    if [ $complete = 0 ] || (( now - last >= 60 )); then
+        sync_all && complete=1 || complete=0
+        last=$(date +%s)
+    fi
+    before=$(date +%s)
+    if read -r -t 5 -u "${WATCH[0]}" _; then
+        sleep 1
+        while read -r -t 0.2 -u "${WATCH[0]}" _; do :; done  # the rest of this burst of writes
+        push_all
+    fi
+    # The clock jumped: the machine slept. Catch up now (retried every 5 s until the network is back).
+    (( $(date +%s) - before > 20 )) && complete=0
+done

@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep Claude Code chats in sync with my other machines (claude-sync)
+
+[Service]
+ExecStart=%h/.local/bin/claude-sync --watch
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
