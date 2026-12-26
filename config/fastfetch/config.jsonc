@@ -7,6 +7,7 @@
     }
   },
   "modules": [
+    "break",
     "title",
     "separator",
     "os",
@@ -18,7 +19,7 @@
     "shell",
     { "type": "display", "key": "Display", "format": "{width}x{height} @ {refresh-rate} Hz, {inch}\"" },
     "de",
-    "font",
+    { "type": "font", "format": "{font4}" },
     "terminal",
     "terminalfont",
     { "type": "cpu", "temp": true },
