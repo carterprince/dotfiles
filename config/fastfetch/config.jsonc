@@ -16,7 +16,7 @@
     { "type": "disk", "key": "Age", "folders": "/", "format": "{days} days" },
     { "type": "packages", "format": "{rpm} (dnf), {flatpak-all} (flatpak)" },
     "shell",
-    "display",
+    { "type": "display", "key": "Display", "format": "{width}x{height} @ {refresh-rate} Hz, {inch}\"" },
     "de",
     "font",
     "terminal",
