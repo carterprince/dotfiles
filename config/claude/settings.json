@@ -43,9 +43,6 @@
   },
   "disableRemoteControl": true,
   "enableArtifact": false,
-  "enabledPlugins": {
-    "desktop-commander@synced": false
-  },
   "viewMode": "focus",
   "feedbackDrafts": "off",
   "spinnerTipsEnabled": true,
