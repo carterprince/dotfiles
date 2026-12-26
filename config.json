@@ -94,6 +94,7 @@
     { "src": "config/agents/AGENTS.md",              "dst": "~/.config/opencode/AGENTS.md" },
     { "src": "config/claude/settings.json",          "dst": "~/.claude/settings.json" },
     { "src": "config/fastfetch/config.jsonc",        "dst": "~/.config/fastfetch/config.jsonc" },
+    { "src": "config/fastfetch/cpu.sh",              "dst": "~/.config/fastfetch/cpu.sh" },
     { "src": "config/fastfetch/penguin.ansi",        "dst": "~/.config/fastfetch/penguin.ansi" },
     { "src": "config/applications/claude.desktop",   "dst": "~/.local/share/applications/claude.desktop" },
     { "src": "share/icons/claude.svg",               "dst": "~/.local/share/icons/hicolor/scalable/apps/claude.svg" },

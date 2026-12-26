@@ -22,7 +22,7 @@
     { "type": "font", "format": "{font4}" },
     "terminal",
     "terminalfont",
-    { "type": "cpu", "temp": true },
+    { "type": "command", "key": "CPU", "text": "~/.config/fastfetch/cpu.sh" },
     "memory",
     { "type": "gpu", "temp": true, "driverSpecific": true, "format": "{name}{?temperature} - {temperature}{?}" },
     { "type": "gpu", "key": "VRAM", "driverSpecific": true, "hideType": "integrated", "format": "{dedicated-used} / {dedicated-total} ({dedicated-percentage-num})" },
