@@ -1,0 +1,71 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nemo-speech:*)",
+      "Bash(curl:*)",
+      "Bash(gnome-ext-install:*)"
+    ],
+    "deny": [
+      "CronCreate",
+      "CronDelete",
+      "CronList",
+      "DesignSync",
+      "Edit",
+      "EndConversation",
+      "ListMcpResourcesTool",
+      "ListPlugins",
+      "NotebookEdit",
+      "PowerShell",
+      "PushNotification",
+      "ReadMcpResourceTool",
+      "RemoteTrigger",
+      "ReportFindings",
+      "SearchPlugins",
+      "SendFeedback",
+      "SendUserFile",
+      "ShareOnboardingGuide",
+      "SuggestPluginInstall",
+      "WaitForMcpServers",
+      "Write"
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "model": "opus",
+  "disableClaudeAiConnectors": true,
+  "skillOverrides": {
+    "dataviz": "off",
+    "claude-api": "off",
+    "artifact-capabilities": "off",
+    "artifact-diagramming": "off",
+    "artifact-design": "off",
+    "update-config": "off",
+    "fewer-permission-prompts": "off",
+    "keybindings-help": "off",
+    "plugin-authoring": "off",
+    "code-review": "user-invocable-only",
+    "security-review": "user-invocable-only",
+    "simplify": "user-invocable-only"
+  },
+  "disableRemoteControl": true,
+  "enableArtifact": false,
+  "enabledPlugins": {
+    "desktop-commander@synced": false
+  },
+  "viewMode": "focus",
+  "feedbackDrafts": "off",
+  "spinnerTipsEnabled": true,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium",
+      "autoCompactWindow": 400000
+    }
+  },
+  "prefersReducedMotion": true,
+  "timeFormat": "12-hour",
+  "autoMemoryEnabled": false,
+  "skipDangerousModePermissionPrompt": true,
+  "theme": "dark",
+  "verbose": false,
+  "precomputeCompactionEnabled": true,
+  "switchModelsOnFlag": false
+}
