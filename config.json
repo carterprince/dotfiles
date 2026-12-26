@@ -142,6 +142,8 @@
     "org.gnome.Ptyxis": {
       "default-profile-uuid": "'profile0'",
       "font-name": "'Monaco Nerd Font Mono 15'",
+      "default-columns": "105",
+      "default-rows": "25",
       "profile-uuids": "['profile0']",
       "restore-window-size": "false",
       "restore-session": "false"
