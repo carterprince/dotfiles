@@ -22,9 +22,9 @@
     "terminal",
     "terminalfont",
     "cpu",
+    "memory",
     "gpu",
     { "type": "gpu", "key": "VRAM", "driverSpecific": true, "hideType": "integrated", "format": "{dedicated-used} / {dedicated-total} ({dedicated-percentage-num})" },
-    "memory",
     "disk",
     "battery",
     "poweradapter"
