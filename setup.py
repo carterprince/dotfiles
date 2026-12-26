@@ -273,7 +273,7 @@ def keybindings():
 
 @step("xkb", deps=["links"])
 def xkb():
-    # Caps Lock is mapped to Escape in the kernel, so no GNOME Caps Lock option. ptt:norepeat (config/xkb, linked to
+    # Caps Lock is mapped to Escape in the kernel (and Escape to Enter), so no GNOME Caps Lock option. ptt:norepeat (config/xkb, linked to
     # ~/.config/xkb) stops the push-to-talk key F14 from autorepeating, which made the pointer flicker in terminals.
     sh("gsettings set org.gnome.desktop.input-sources xkb-options \"['ptt:norepeat']\"")
 

@@ -154,6 +154,7 @@
     { "name": "Launch Music",    "command": "oxidance",                                    "binding": "<Alt>m" },
     { "name": "Launch Newseum",  "command": "newseum",                                     "binding": "<Alt>n" },
     { "name": "Launch Notes",    "command": "hematite",                                    "binding": "<Alt>o" },
-    { "name": "Launch Claude",   "command": "ptyxis --new-window -- bash -ic claude",      "binding": "<Alt>c" }
+    { "name": "Launch Claude",   "command": "cinnabar",                                     "binding": "<Alt>c" },
+    { "name": "Dictate (hold)",  "command": "true",                                        "binding": "<Alt>d" }
   ]
 }
