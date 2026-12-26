@@ -93,7 +93,8 @@
     { "src": "config/agents/AGENTS.md",              "dst": "~/.codex/AGENTS.md" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.config/opencode/AGENTS.md" },
     { "src": "config/claude/settings.json",          "dst": "~/.claude/settings.json" },
-    { "src": "../hematite/skills/show",              "dst": "~/.claude/skills/show" },
+    { "src": "config/fastfetch/config.jsonc",        "dst": "~/.config/fastfetch/config.jsonc" },
+    { "src": "config/fastfetch/penguin.ansi",        "dst": "~/.config/fastfetch/penguin.ansi" },
     { "src": "config/applications/claude.desktop",   "dst": "~/.local/share/applications/claude.desktop" },
     { "src": "share/icons/claude.svg",               "dst": "~/.local/share/icons/hicolor/scalable/apps/claude.svg" },
     { "src": "config/systemd/user/ydotoold.service", "dst": "~/.config/systemd/user/ydotoold.service" },
@@ -132,8 +133,8 @@
       "previous":    "['<Alt><Shift>h']"
     },
     "org.gnome.desktop.background": {
-      "picture-uri": "'file://$DOTFILES/share/wallpaper.png'",
-      "picture-uri-dark": "'file://$DOTFILES/share/wallpaper.png'"
+      "picture-uri": "'file://$DOTFILES/share/wallpaper-gold.png'",
+      "picture-uri-dark": "'file://$DOTFILES/share/wallpaper-gold.png'"
     },
     "org.gnome.shell": {
       "favorite-apps": "['org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'io.github.oxidance.Oxidance.desktop', 'org.mozilla.firefox.desktop', 'io.github.hematite.Editor.desktop', 'io.github.carterprince.Newseum.desktop']"

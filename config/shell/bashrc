@@ -4,13 +4,13 @@
 # system defaults: bash-completion, vte, PackageKit command-not-found
 [ -f /etc/bashrc ] && . /etc/bashrc
 
-alias ls='ls --color=auto'
+alias ls='ls --color=auto --hyperlink=auto'
 alias grep='grep --color=auto'
 alias poweroff='sudo systemctl poweroff -i'
 alias vim='nvim'
 alias tree='tree -aC -I .git -I .venv'
 
-PS1="\[\e[1;31m\]\w\[\e[0m\] \$ "
+PS1="\[\e[1;38;2;255;192;7m\]\w\[\e[0m\] \$ "
 
 set -o vi
 shopt -s globstar
