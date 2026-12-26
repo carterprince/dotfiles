@@ -9,7 +9,7 @@
   "modules": [
     "break",
     "title",
-    "separator",
+    "break",
     "os",
     "host",
     "kernel",
