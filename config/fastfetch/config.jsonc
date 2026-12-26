@@ -27,6 +27,7 @@
     { "type": "gpu", "temp": true, "driverSpecific": true, "format": "{name}{?temperature} - {temperature}{?}" },
     { "type": "gpu", "key": "VRAM", "driverSpecific": true, "hideType": "integrated", "format": "{dedicated-used} / {dedicated-total} ({dedicated-percentage-num})" },
     "disk",
+    { "type": "localip", "key": "Local IP", "format": "{ipv4}", "showPrefixLen": false },
     "battery",
     "poweradapter"
   ],
