@@ -25,9 +25,7 @@
     "memory",
     "disk",
     "battery",
-    "poweradapter",
-    "break",
-    "colors"
+    "poweradapter"
   ],
   "logo": {
     "type": "file-raw",
