@@ -89,7 +89,7 @@
     { "src": "config/nvim/after/queries/python/injections.scm", "dst": "~/.config/nvim/after/queries/python/injections.scm" },
     { "src": "config/newseum/feeds.csv",             "dst": "~/.config/newseum/feeds.csv" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.config/agents/AGENTS.md" },
-    { "src": "config/agents/AGENTS.md",              "dst": "~/.claude/AGENTS.md" },
+    { "src": "config/agents/AGENTS.md",              "dst": "~/.claude/CLAUDE.md" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.codex/AGENTS.md" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.config/opencode/AGENTS.md" },
     { "src": "config/claude/settings.json",          "dst": "~/.claude/settings.json" },
