@@ -8,11 +8,8 @@
 - Terminal: ptyxis
 - (desktop only) 3090 has a bad SM that used to cause sporadic crashes, but fixed for CUDA with CUDA_INJECTION64_PATH=/usr/local/lib64/libtpcmask.so. no action required, just be aware
 ## Machines
-- `desktop` (3090, always on) and `thinkpad` (laptop, no NVIDIA GPU). Key-based SSH both ways: `ssh desktop`, `ssh thinkpad`
-- Chats sync between them, so a chat may have started on the other machine, and I may switch mid-chat.
-- Infer from the chat which machine the work belongs on (where the project, running jobs or GPU are), and do it there, over SSH if that's the other one. "Here", open windows and anything I should see = the machine I'm on now. Ask only if it's truly ambiguous
-- Only chats sync, not files: Read/Edit/Write act on the current machine, so check you're not editing a stale copy
-- Long jobs over SSH: start detached with a log, then watch them, so a dropped connection doesn't kill them
+- Desktop: `ssh desktop`
+- ThinkPad (laptop): `ssh thinkpad`
 ## General Behavior
 - Be concise: do/say just what adequately fulfills the user's wishes
 - Questions get answers only, with no changes, unless it's practically certain they're an instruction phrased as a question
@@ -52,6 +49,7 @@
 - Figures: if color requested -> RdYlGn scale. red = worse/less/lower, green = better/more/higher
 ## Shell
 - Avoid footguns, e.g. pkill -f matching your own shell
+- Use `rg`, not `grep`
 - Use native background jobs with completion alerts. Report success or failure without prompting. Never create a systemd service unless I explicitly ask.
 ## Vars: use if task requires, never print
 - OPENROUTER_API_KEY: manually choose provider(s) balancing latency, throughput, and price. high reasoning effort when supported
