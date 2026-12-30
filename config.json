@@ -92,6 +92,7 @@
     { "src": "config/agents/AGENTS.md",              "dst": "~/.claude/CLAUDE.md" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.codex/AGENTS.md" },
     { "src": "config/agents/AGENTS.md",              "dst": "~/.config/opencode/AGENTS.md" },
+    { "src": "config/ripgrep/ignore",                "dst": "~/.local/src/.ignore" },
     { "src": "config/claude/settings.json",          "dst": "~/.claude/settings.json" },
     { "src": "config/fastfetch/config.jsonc",        "dst": "~/.config/fastfetch/config.jsonc" },
     { "src": "config/fastfetch/cpu.sh",              "dst": "~/.config/fastfetch/cpu.sh" },
