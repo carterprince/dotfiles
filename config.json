@@ -140,6 +140,9 @@
       "picture-uri": "'file://$DOTFILES/share/wallpaper-gold-black.png'",
       "picture-uri-dark": "'file://$DOTFILES/share/wallpaper-gold-black.png'"
     },
+    "org.gnome.mutter": {
+      "check-alive-timeout": "15000"
+    },
     "org.gnome.shell": {
       "favorite-apps": "['org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'io.github.oxidance.Oxidance.desktop', 'org.mozilla.firefox.desktop', 'io.github.hematite.Editor.desktop', 'io.github.carterprince.Newseum.desktop']"
     },
