@@ -304,7 +304,8 @@ def firefox():
     sh("timeout 1s firefox --headless 2>/dev/null || true")
     profile = cap('find $HOME/.config/mozilla/firefox -maxdepth 1 -type d -name "*.default-release" | head -n 1')
     print("FF_PROFILE:", profile)
-    sh("curl -s -o- https://raw.githubusercontent.com/rafaelmardojai/firefox-gnome-theme/master/scripts/install-by-curl.sh | bash")
+    # latest code, not the latest release: releases lag behind Fedora's Firefox and break
+    sh("d=$(mktemp -d) && git clone --depth 1 https://github.com/rafaelmardojai/firefox-gnome-theme $d && cd $d && rm -rf .git && bash scripts/auto-install.sh; rm -rf $d")
     if profile:
         sh(f"cp {DOTFILES}/config/firefox/user.js {profile}/user.js")
         sh(f"mkdir -p {profile}/chrome")
