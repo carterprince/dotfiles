@@ -39,6 +39,7 @@
     { "arch": "ninja",                  "fedora": "ninja-build" },
     { "arch": "go",                     "fedora": "golang" },
     { "arch": "jq",                     "fedora": "jq" },
+    { "arch": "librsvg",                "fedora": "librsvg2-tools" },
     { "arch": "openssh",                "fedora": "openssh-server" },
     { "arch": "rsync",                  "fedora": "rsync" },
     { "arch": "inotify-tools",          "fedora": "inotify-tools" },
