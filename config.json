@@ -71,6 +71,7 @@
     { "fedora": "pipewire-alsa" },
     { "fedora": "playerctl" },
     { "fedora": "alsa-plugins-pulseaudio" },
+    { "fedora": ["libasan", "libubsan"] },
     { "flatpak": "org.prismlauncher.PrismLauncher" },
     { "flatpak": "io.github.kolunmi.Bazaar" },
     { "arch": "nvidia-open-dkms",       "fedora": "akmod-nvidia",             "desktop": true },
