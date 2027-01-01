@@ -7,6 +7,7 @@
     { "arch": "gnome-shell",            "fedora": "gnome-shell" },
     { "arch": "papers",                 "fedora": "papers" },
     { "arch": "firefox",                "fedora": "firefox" },
+    { "arch": "inkscape",               "fedora": "inkscape" },
     { "arch": "ptyxis" },
     { "arch": "adw-gtk-theme", "fedora": "adw-gtk3-theme" },
     { "arch": "baobab",                 "fedora": "baobab" },
