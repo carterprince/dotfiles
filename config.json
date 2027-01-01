@@ -123,6 +123,9 @@
       "monospace-font-name": "'Monaco Nerd Font 11'",
       "gtk-theme": "'adw-gtk3-dark'"
     },
+    "org.gnome.desktop.wm.preferences": {
+      "button-layout": "'appmenu:minimize,close'"
+    },
     "org.gnome.desktop.wm.keybindings": {
       "switch-applications": "[]",
       "switch-windows": "['<Alt>Tab']",
